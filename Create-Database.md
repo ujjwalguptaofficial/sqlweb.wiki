@@ -36,3 +36,5 @@ DEFINE TABLE Persons (
     City STRING 
 );
 ```
+
+Please check [column wiki](https://github.com/ujjwalguptaofficial/sqlweb/wiki/Column) for more column options
