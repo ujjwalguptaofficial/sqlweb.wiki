@@ -102,7 +102,7 @@ connection.runSql("update Product set Quantity 2000 where Id=5").then(function(r
 });
 ``` 
 
-# Remove data
+# Delete data
 
 ```
 connection.runSql("remove from Product where Id=5").then(function(rowsInserted) {
