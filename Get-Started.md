@@ -47,14 +47,9 @@ Now we need to create the database in indexeddb. So, lets create the database.
 var connection = new JsStore.Instance(new Worker('jsstore.worker.js'));
 
 function initDb() {
-    var dbName = "Demo"
-    connection.runSql("ISDBEXIST " + dbName).then(function(isExist) {
-        if (isExist) {
-            connection.runSql("OPENDB " + DbName);
-        } else {
-            var dbQuery = getDbSchema();
-            connection.runSql(dbQuery);
-        }
+     var dbQuery = getDbSchema();
+    connection.runSql(dbQuery).then(function(isDbCreated) {
+       console.log('db initiated');
     }).catch(function(err) {
         console.error(err);
     });
