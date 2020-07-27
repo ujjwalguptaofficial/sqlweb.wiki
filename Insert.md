@@ -46,3 +46,11 @@ qry.map("@values", data);
 await con.runSql(qry)
 
 ```
+
+## Upsert
+
+e.g -
+
+```
+INSERT INTO CUSTOMERS ("{ID:1,NAME:'Ramesh',AGE:32,ADDRESS:'Ahmedabad',SALARY:2000} upsert");
+```
