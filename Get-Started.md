@@ -46,9 +46,12 @@ Now we need to create the database in indexeddb. So, lets create the database.
 ```
 var connection = new JsStore.Instance(new Worker('jsstore.worker.js'));
 
+// add sqlweb 
+connection.addPlugin(SqlWeb);
+
 function initDb() {
      var dbQuery = getDbSchema();
-    connection.runSql(dbQuery).then(function(isDbCreated) {
+    connection.$sql.run(dbQuery).then(function(isDbCreated) {
        console.log('db initiated');
     }).catch(function(err) {
         console.error(err);
@@ -60,7 +63,7 @@ You can call initDb in onload your from somewhere where your app starts.
 # Inserting data
 
 ```
-connection.runSql("insert into Product({Name:'jeans',Price:2000,Quantity:1000})").then(function(rowsInserted) {
+connection.$sql.run("insert into Product({Name:'jeans',Price:2000,Quantity:1000})").then(function(rowsInserted) {
     if (rowsInserted > 0) {
         alert('successfully added');
     }
@@ -73,7 +76,7 @@ connection.runSql("insert into Product({Name:'jeans',Price:2000,Quantity:1000})"
 # Read data
 
 ```
-connection.runSql("select from Product where Id=5").then(function(rowsInserted) {
+connection.$sql.run("select from Product where Id=5").then(function(rowsInserted) {
     if (rowsInserted > 0) {
         alert('successfully added');
     }
@@ -87,7 +90,7 @@ connection.runSql("select from Product where Id=5").then(function(rowsInserted) 
 # Updating data
 
 ```
-connection.runSql("update Product set Quantity 2000 where Id=5").then(function(rowsInserted) {
+connection.$sql.run("update Product set Quantity 2000 where Id=5").then(function(rowsInserted) {
     if (rowsInserted > 0) {
         alert('successfully added');
     }
@@ -100,7 +103,7 @@ connection.runSql("update Product set Quantity 2000 where Id=5").then(function(r
 # Delete data
 
 ```
-connection.runSql("remove from Product where Id=5").then(function(rowsInserted) {
+connection.$sql.run("remove from Product where Id=5").then(function(rowsInserted) {
     if (rowsInserted > 0) {
         alert('successfully added');
     }
